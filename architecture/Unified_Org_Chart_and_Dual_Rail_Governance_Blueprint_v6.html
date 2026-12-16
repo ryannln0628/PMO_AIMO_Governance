@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Org Chart &amp; Dual-Rail PMO–AI Governance Blueprint</title>
+<style>
+  @page {
+    size: 16in 10.4in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'Calibri', 'Helvetica Neue', Arial, sans-serif;
+    background: #E2E8F0;
+    color: #1B2A4A;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page-wrap {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+  .canvas {
+    width: 100%;
+    max-width: 1520px;
+    background: #FFFFFF;
+    padding: 12px 16px 10px 16px;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+  }
+  @media print {
+    html, body {
+      width: 16in;
+      height: 10.4in;
+      background: #FFFFFF;
+    }
+    .page-wrap {
+      padding: 0;
+      display: block;
+      min-height: auto;
+    }
+    .canvas {
+      width: 16in;
+      max-width: 16in;
+      height: 10.4in;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 12px 16px 10px 16px;
+    }
+    .no-print {
+      display: none !important;
+    }
+  }
+
+  /* Presentation Controls (hidden when printing) */
+  .pres-bar {
+    width: 100%;
+    max-width: 1520px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pres-btn {
+    background: #1B2A4A;
+    color: #FFFFFF;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .pres-btn:hover { background: #334155; }
+  .pres-btn-sec {
+    background: #FFFFFF;
+    color: #1B2A4A;
+    border: 1px solid #CBD5E1;
+  }
+  .pres-btn-sec:hover { background: #F1F5F9; }
+
+  /* Header Bar */
+  .header-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1B2A4A;
+    color: #FFFFFF;
+    border-radius: 6px;
+    border-left: 7px solid #D91E36;
+    margin-bottom: 8px;
+  }
+  .header-tbl td {
+    padding: 8px 14px;
+    vertical-align: middle;
+  }
+  .header-title {
+    font-size: 17.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: #FFFFFF;
+  }
+  .header-sub {
+    font-size: 9.8px;
+    color: #CBD5E1;
+    margin-top: 2px;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    text-align: right;
+    line-height: 1.32;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+
+  /* ================= TOP SECTION: ENTERPRISE ORG CHART ================= */
+  .org-section {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    padding: 7px 9px 7px 9px;
+    margin-bottom: 7px;
+  }
+  .section-hdr-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-size: 9.2px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #475569;
+  }
+  .legend-cell {
+    text-align: right;
+    font-size: 8.6px;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+  }
+  .leg-chip {
+    display: inline-block;
+    margin-left: 11px;
+    vertical-align: middle;
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  /* 6-column collapsed table summing to 100.0% — Delivery Hub (Cols 1-2), Joint (Col 3), Governance Hub (Cols 4-5), 3rd Line (Col 6) */
+  .grid-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .grid-tbl > tbody > tr > td {
+    padding: 3px 3.5px;
+    vertical-align: stretch;
+  }
+  .col-pmo-ph { width: 8.2%; }
+  .col-pmo    { width: 24.3%; }
+  .col-joint  { width: 19.5%; }
+  .col-ai-ph  { width: 9.0%; }
+  .col-ai     { width: 26.0%; }
+  .col-audit  { width: 13.0%; }
+
+  .board-risk-box {
+    background: #1B2A4A;
+    color: #FFFFFF;
+    border-radius: 5px;
+    padding: 5px 11px;
+    border-bottom: 3px solid #D91E36;
+  }
+  .board-audit-box {
+    background: #334155;
+    color: #FFFFFF;
+    border-radius: 5px;
+    padding: 5px 7px;
+    text-align: center;
+    border-bottom: 3px solid #F59E0B;
+  }
+  .box-title { font-size: 10.4px; font-weight: 700; }
+  .box-sub { font-size: 8.4px; opacity: 0.92; margin-top: 1px; }
+
+  .ceo-box {
+    background: #E2E8F0;
+    border: 1.5px solid #1B2A4A;
+    border-radius: 5px;
+    padding: 4px 8px;
+    text-align: center;
+  }
+  .fast-route-note {
+    font-size: 8.3px;
+    color: #991B1B;
+    background: #FEF2F2;
+    border: 1px dashed #DC2626;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-weight: 700;
+  }
+  .audit-line-note {
+    font-size: 7.9px;
+    color: #92400E;
+    background: #FFFBEB;
+    border: 1px dashed #D97706;
+    border-radius: 4px;
+    padding: 3.5px 5px;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* Hub Cards */
+  .hub-card {
+    border-radius: 6px;
+    padding: 5px 8px;
+    height: 100%;
+  }
+  .hub-pmo {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-top: 4px solid #1D4ED8;
+  }
+  .hub-joint {
+    background: #FEF2F2;
+    border: 1.5px solid #DC2626;
+    border-top: 4px solid #B91C1C;
+    text-align: center;
+  }
+  .hub-aimo {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-top: 4px solid #047857;
+  }
+  .hub-audit {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-top: 4px solid #B45309;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 7.4px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+  }
+  .pill-pmo { background: #1D4ED8; color: #FFF; }
+  .pill-joint { background: #B91C1C; color: #FFF; }
+  .pill-aimo { background: #047857; color: #FFF; }
+  .pill-audit { background: #B45309; color: #FFF; }
+  .hub-role { font-size: 10px; font-weight: 800; margin-bottom: 2px; }
+  .hub-sub { font-size: 8.2px; color: #334155; line-height: 1.25; }
+
+  /* Full-width single-line Binding Parity bar under Hubs */
+  .parity-bar {
+    background: #FEF2F2;
+    border: 1.5px solid #DC2626;
+    border-left: 5px solid #B91C1C;
+    border-radius: 4px;
+    padding: 4px 12px;
+    text-align: center;
+    font-size: 9.2px;
+    color: #7F1D1D;
+    white-space: nowrap;
+  }
+
+  /* Track Headers */
+  .conn-badge {
+    padding: 3.5px 5px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 8.1px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }
+  .cb-pmo-ph { background: #1E3A8A; color: #FFF; }
+  .cb-pmo    { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+  .cb-joint  { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+  .cb-ai-ph  { background: #064E3B; color: #FFF; }
+  .cb-aimo   { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+  .cb-audit  { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+
+  /* Phase Cards — Distinct Blue for PMO 4 Phases, Deep Emerald for AI Gov 7 Phases */
+  .pmo-phase-card {
+    background: #1B2A4A;
+    color: #FFFFFF;
+    border-radius: 5px;
+    padding: 8px 5px;
+    text-align: center;
+    border-left: 4px solid #38BDF8;
+    height: 100%;
+  }
+  .ai-phase-card {
+    background: #064E3B;
+    color: #FFFFFF;
+    border-radius: 5px;
+    padding: 6px 5px;
+    text-align: center;
+    border-left: 4px solid #34D399;
+    height: 100%;
+  }
+  .phase-num {
+    font-size: 7.6px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 1.5px;
+  }
+  .pmo-phase-card .phase-num { color: #7DD3FC; }
+  .ai-phase-card .phase-num  { color: #6EE7B7; }
+  .phase-name {
+    font-size: 10.2px;
+    font-weight: 800;
+    color: #FFFFFF;
+    display: block;
+    line-height: 1.15;
+    margin-bottom: 2px;
+  }
+  .phase-desc {
+    font-size: 7.4px;
+    color: #E2E8F0;
+    line-height: 1.2;
+    display: block;
+  }
+
+  .pmo-card {
+    background: #F8FAFC;
+    border: 1px solid #BFDBFE;
+    border-left: 4px solid #1D4ED8;
+    border-radius: 5px;
+    padding: 6px 8px;
+    height: 100%;
+  }
+  .aimo-card {
+    background: #F4FBF7;
+    border: 1px solid #A7F3D0;
+    border-left: 4px solid #047857;
+    border-radius: 5px;
+    padding: 6px 8px;
+    height: 100%;
+  }
+  .gate-card {
+    background: #FFF5F5;
+    border: 1.5px solid #DC2626;
+    border-radius: 5px;
+    padding: 6px 8px;
+    height: 100%;
+  }
+  .outcome-card {
+    background: #FFFBEB;
+    border: 1px solid #FCD34D;
+    border-left: 4px solid #D97706;
+    border-radius: 5px;
+    padding: 6px 7px;
+    height: 100%;
+  }
+
+  .cell-hdr-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 3px;
+  }
+  .cell-hdr-title {
+    font-size: 9px;
+    font-weight: 800;
+  }
+  .pmo-hdr { color: #1E40AF; }
+  .aimo-hdr { color: #065F46; }
+  .gate-hdr { color: #991B1B; font-size: 9px; font-weight: 800; }
+  .out-hdr  { color: #92400E; font-size: 8.7px; font-weight: 800; margin-bottom: 2px; }
+
+  .tag-mini {
+    font-size: 7px;
+    font-weight: 700;
+    padding: 1px 4.5px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .tm-gate { background: #B91C1C; color: #FFFFFF; }
+
+  .act-tbl {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .act-tbl td {
+    width: 50%;
+    vertical-align: top;
+    font-size: 7.9px;
+    line-height: 1.26;
+    color: #1E293B;
+    padding: 1px 4px 1px 0;
+  }
+  .b-pmo  { color: #2563EB; font-weight: 800; }
+  .b-aimo { color: #059669; font-weight: 800; }
+
+  .gate-body {
+    font-size: 7.9px;
+    line-height: 1.28;
+    color: #450A0A;
+  }
+  .gate-body strong { color: #7F1D1D; }
+
+  .out-body {
+    font-size: 7.7px;
+    line-height: 1.28;
+    color: #334155;
+  }
+
+  /* Footer */
+  .footer-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 5px;
+    border-top: 1.5px solid #CBD5E1;
+  }
+  .footer-tbl td {
+    padding-top: 4px;
+    font-size: 8px;
+    color: #475569;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- Local Presentation Controls (auto-hidden when printing / saving PDF) -->
+  <div class="pres-bar no-print">
+    <button class="pres-btn pres-btn-sec" onclick="toggleFullScreen()">⛶ Fullscreen Presentation</button>
+    <button class="pres-btn" onclick="window.print()">🖨 Print / Save 1-Page PDF</button>
+  </div>
+
+  <div class="canvas">
+
+    <!-- HEADER -->
+    <table class="header-tbl">
+      <tr>
+        <td>
+          <div class="header-title">Enterprise Org Chart &amp; Dual-Rail PMO–AI Governance Blueprint</div>
+          <div class="header-sub">Insurance AI Governance Target Operating Model (TOM) — 4-Phase Delivery Hub &amp; 7-Phase Governance Hub Running in Parallel and Converging Strictly at Joint Control Gates</div>
+        </td>
+        <td style="width: 315px; text-align: right;">
+          <div class="header-badge">
+            STANDARDS &amp; LAW BASELINE: NOV 2026<br>
+            ISO/IEC 42001 • NIST AI RMF • MAS AI RMG / FEAT • IAIS • EU AI Act
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- TOP HALF: ENTERPRISE ORG CHART -->
+    <div class="org-section">
+      <table class="section-hdr-tbl">
+        <tr>
+          <td class="section-title">PART 1 — ENTERPRISE GOVERNANCE ORG CHART &amp; STRUCTURAL ACCOUNTABILITY</td>
+          <td class="legend-cell">
+            <span class="leg-chip"><span class="dot" style="background:#1D4ED8"></span>PMO Delivery Governance (4 Phases)</span>
+            <span class="leg-chip"><span class="dot" style="background:#B91C1C"></span>Joint Control Gates</span>
+            <span class="leg-chip"><span class="dot" style="background:#047857"></span>AI Governance (7 Phases / L1–L6)</span>
+            <span class="leg-chip"><span class="dot" style="background:#B45309"></span>3rd-Line Assurance</span>
+          </td>
+        </tr>
+      </table>
+
+      <table class="grid-tbl">
+        <colgroup>
+          <col class="col-pmo-ph"><col class="col-pmo"><col class="col-joint"><col class="col-ai-ph"><col class="col-ai"><col class="col-audit">
+        </colgroup>
+        <tbody>
+          <!-- Row 1: Board Tier -->
+          <tr>
+            <td colspan="5">
+              <div class="board-risk-box">
+                <table style="width:100%;border-collapse:collapse;">
+                  <tr>
+                    <td>
+                      <div class="box-title">Group Board Risk Committee</div>
+                      <div class="box-sub">Approves Enterprise AI Policy, Risk Appetite, Autonomy Ceiling &amp; Permanent Governance Budget</div>
+                    </td>
+                    <td style="text-align:right;white-space:nowrap;">
+                      <span style="font-size:8.2px;font-weight:700;background:rgba(255,255,255,0.16);padding:2.5px 7px;border-radius:4px;">Quarterly 8-Measure Dashboard + Sev 1 Fast Route</span>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+            <td>
+              <div class="board-audit-box">
+                <div class="box-title">Board Audit Committee</div>
+                <div class="box-sub">Unblockable 3rd-Line Route</div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Row 2: CEO & Escalation Tier -->
+          <tr>
+            <td colspan="2" style="text-align:right;vertical-align:middle;font-size:8.3px;color:#1E40AF;font-weight:700;padding-right:8px;">
+              Delivery &amp; Capital Accountability Line ───┐
+            </td>
+            <td>
+              <div class="ceo-box">
+                <div class="box-title" style="color:#1B2A4A;">Group Chief Executive Officer (CEO)</div>
+                <div class="box-sub" style="color:#475569;">Dual-Rail Executive Sponsor &amp; Resource Owner</div>
+              </div>
+            </td>
+            <td colspan="2" style="vertical-align:middle;">
+              <div class="fast-route-note">▲ Direct CAIO Fast-Route to Board Risk Committee (Severity 1 &amp; Red Lines)</div>
+            </td>
+            <td style="vertical-align:middle;">
+              <div class="audit-line-note">▲ Structural Autonomy<br>(Never Reports to COO/CAIO)</div>
+            </td>
+          </tr>
+
+          <!-- Row 3: Dual-Rail Hubs & 3rd Line -->
+          <tr>
+            <td colspan="2">
+              <div class="hub-card hub-pmo">
+                <span class="pill pill-pmo">Delivery Hub (4 Phases)</span>
+                <div class="hub-role" style="color:#1E3A8A;">COO → Head of Enterprise PMO</div>
+                <div class="hub-sub"><strong>Scope:</strong> Portfolio, Program &amp; Project Delivery Methodology (Prepare → Design → Deliver → Deploy), Capital/ROI, Schedule, Tech Debt &amp; Engagement Pauses.</div>
+              </div>
+            </td>
+            <td>
+              <div class="hub-card hub-joint">
+                <span class="pill pill-joint">Merged Control Spine</span>
+                <div class="hub-role" style="color:#991B1B;">Joint PMO + AI Co-Governance</div>
+                <div class="hub-sub">Single convergence spine enforcing Gate Co-Sign, Pause Parity &amp; Value Protection across both hubs.</div>
+              </div>
+            </td>
+            <td colspan="2">
+              <div class="hub-card hub-aimo">
+                <span class="pill pill-aimo">Governance Hub (CoE — 7 Phases)</span>
+                <div class="hub-role" style="color:#064E3B;">CAIO → Head of AI Governance</div>
+                <div class="hub-sub"><strong>Scope:</strong> AI Governance Council, AI Inventory, 6-Layer Controls (L1–L6), SoA, Discipline Playbooks &amp; LBU Champions. <strong>Partners:</strong> CRO, Legal, DPO, CISO.</div>
+              </div>
+            </td>
+            <td>
+              <div class="hub-card hub-audit">
+                <span class="pill pill-audit">3rd Line Assurance</span>
+                <div class="hub-role" style="color:#78350F;">Head of Internal Audit</div>
+                <div class="hub-sub"><strong>Scope:</strong> Control Effectiveness Testing, 5-Min Audit Test &amp; ISO 42001 Readiness.</div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Row 4: Single-Line Binding Parity Strip -->
+          <tr>
+            <td colspan="5">
+              <div class="parity-bar">
+                <strong>Binding Parity:</strong> Gate 1–3 Budget Co-Sign, Steering Voting Seat, <strong>&lt;1hr Unilateral Stop/Pause</strong>, Fair Value Review
+              </div>
+            </td>
+            <td>
+              <div class="audit-line-note" style="padding:4px 5px;">Audits Both Hubs &amp; Gates</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BOTTOM HALF: PARALLEL 4-PHASE PMO & 7-PHASE AI GOVERNANCE BLUEPRINT -->
+    <table class="grid-tbl">
+      <colgroup>
+        <col class="col-pmo-ph"><col class="col-pmo"><col class="col-joint"><col class="col-ai-ph"><col class="col-ai"><col class="col-audit">
+      </colgroup>
+      <tbody>
+        <!-- Track Alignment Strip -->
+        <tr>
+          <td><div class="conn-badge cb-pmo-ph">PMO PHASES ▼</div></td>
+          <td><div class="conn-badge cb-pmo">▼ PMO DELIVERY GOVERNANCE ▼</div></td>
+          <td><div class="conn-badge cb-joint">▼ MERGED CONTROL GATES ▼</div></td>
+          <td><div class="conn-badge cb-ai-ph">AI GOV PHASES ▼</div></td>
+          <td><div class="conn-badge cb-aimo">▼ AI GOVERNANCE ▼</div></td>
+          <td><div class="conn-badge cb-audit">▼ 3RD-LINE &amp; OUTCOMES ▼</div></td>
+        </tr>
+
+        <!-- ROW 1: PMO PREPARE (spans 3) | AI GOV PHASE 01 -->
+        <tr>
+          <td rowspan="3">
+            <div class="pmo-phase-card">
+              <span class="phase-num">PMO PHASE 01</span>
+              <span class="phase-name">PREPARE</span>
+              <span class="phase-desc">Mobilize, Portfolio Intake, Value &amp; Scope</span>
+            </div>
+          </td>
+          <td rowspan="3">
+            <div class="pmo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title pmo-hdr">PMO: Maintain Alignment</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-pmo">▪ </span>Project Charter &amp; Portfolio Registration</td>
+                  <td><span class="b-pmo">▪ </span>Stakeholder Register &amp; Comms Plan</td>
+                </tr>
+                <tr>
+                  <td><span class="b-pmo">▪ </span>Benefits Baseline &amp; Business Case ROI</td>
+                  <td><span class="b-pmo">▪ </span>Steering Committee &amp; Governance Setup</td>
+                </tr>
+                <tr>
+                  <td><span class="b-pmo">▪ </span>Assess Current State &amp; High-Level Arch.</td>
+                  <td><span class="b-pmo">▪ </span>Draft Change Strategy &amp; Release Plan</td>
+                </tr>
+                <tr>
+                  <td><span class="b-pmo">▪ </span>Create Project Management Plan (PMP)</td>
+                  <td><span class="b-pmo">▪ </span>Prepare Phase Health Check &amp; Alignment</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td rowspan="3">
+            <div class="gate-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="gate-hdr">GATE 1: Purpose &amp; Seed Budget</td>
+                <td style="text-align:right;"><span class="tag-mini tm-gate">CO-SIGN</span></td>
+              </tr></table>
+              <div class="gate-body">
+                <strong>• Mandate &amp; Budget Co-Sign:</strong> Seed funding &amp; portfolio intake blocked until AI Inventory ID, Named Human Owner &amp; Risk Tier are assigned.<br><br>
+                <strong>• Red-Line Screen:</strong> Instant block on prohibited AI (EU Art. 5 / Emotion Inference / Uncapped Agents).<br><br>
+                <strong>• Exit Criteria:</strong> Board Mandate recorded, Council met, 1 "A" per RACI row, zero missing AI systems.
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="ai-phase-card">
+              <span class="phase-num">PHASE 01</span>
+              <span class="phase-name">Mobilize &amp; Mandate</span>
+              <span class="phase-desc">Board Mandate &amp; Owner</span>
+            </div>
+          </td>
+          <td>
+            <div class="aimo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title aimo-hdr">L1 Strategy &amp; Policy (Mandate &amp; Red Lines)</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-aimo">▪ </span>Board AI Mandate &amp; Unilateral Stop Authority</td>
+                  <td><span class="b-aimo">▪ </span>AI-Policy Intent, Ethical Principles &amp; Red Lines</td>
+                </tr>
+                <tr>
+                  <td><span class="b-aimo">▪ </span>Initial Estate Scan &amp; Failure Mode Triage</td>
+                  <td><span class="b-aimo">▪ </span>Executive Mobilization &amp; Ring-Fenced Budget</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td rowspan="3">
+            <div class="outcome-card">
+              <div class="out-hdr">Disciplined AI Capital &amp; Visibility</div>
+              <div class="out-body">• Zero banned AI funded<br>• 100% estate visibility (zero Shadow AI)<br>• Single named human "A" per system &amp; agent<br>• Non-averaged baseline maturity profile set</div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- ROW 2: AI GOV PHASE 02 -->
+        <tr>
+          <td>
+            <div class="ai-phase-card">
+              <span class="phase-num">PHASE 02</span>
+              <span class="phase-name">Operating Model &amp; CoE</span>
+              <span class="phase-desc">Office, Council &amp; Roles</span>
+            </div>
+          </td>
+          <td>
+            <div class="aimo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title aimo-hdr">L1 Governance Charter &amp; Accountability</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-aimo">▪ </span>Hub-and-Spoke CoE &amp; PMO Integration</td>
+                  <td><span class="b-aimo">▪ </span>AI Governance Council Charter &amp; Quorum</td>
+                </tr>
+                <tr>
+                  <td><span class="b-aimo">▪ </span>5-Layer RACI (1 Accountable Human/Row)</td>
+                  <td><span class="b-aimo">▪ </span>LBU Champion Network &amp; Escalation Rails</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+
+        <!-- ROW 3: AI GOV PHASE 03 -->
+        <tr>
+          <td>
+            <div class="ai-phase-card">
+              <span class="phase-num">PHASE 03</span>
+              <span class="phase-name">Scope &amp; Baseline</span>
+              <span class="phase-desc">Inventory, Law &amp; Tiering</span>
+            </div>
+          </td>
+          <td>
+            <div class="aimo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title aimo-hdr">L2 Inventory &amp; Ownership</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-aimo">▪ </span>Multi-Method AI &amp; Shadow AI Discovery</td>
+                  <td><span class="b-aimo">▪ </span>Use-Case, Model &amp; Vendor Register</td>
+                </tr>
+                <tr>
+                  <td><span class="b-aimo">▪ </span>AIMS Scope, ISO 22989 Roles &amp; Risk Tiering</td>
+                  <td><span class="b-aimo">▪ </span>Jurisdiction Exposure &amp; Maturity Baseline</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+
+        <!-- ROW 4: PMO DESIGN | AI GOV PHASE 04 -->
+        <tr>
+          <td>
+            <div class="pmo-phase-card">
+              <span class="phase-num">PMO PHASE 02</span>
+              <span class="phase-name">DESIGN</span>
+              <span class="phase-desc">Architecture, Risk &amp; Plan</span>
+            </div>
+          </td>
+          <td>
+            <div class="pmo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title pmo-hdr">PMO: Manage Uncertainty</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-pmo">▪ </span>Architecture &amp; Solution Design Reviews</td>
+                  <td><span class="b-pmo">▪ </span>Execute Change Control Process</td>
+                </tr>
+                <tr>
+                  <td><span class="b-pmo">▪ </span>Manage Risks, Issues &amp; RAID Log</td>
+                  <td><span class="b-pmo">▪ </span>Change Impact, Prototypes &amp; Dependencies</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td>
+            <div class="gate-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="gate-hdr">GATE 2: Impact &amp; Build Spend</td>
+                <td style="text-align:right;"><span class="tag-mini tm-gate">CO-SIGN</span></td>
+              </tr></table>
+              <div class="gate-body">
+                <strong>• Build Tranche Release:</strong> Requires signed Combined AIA/FRIA/DPIA/FEAT (CAIO + DPO) &amp; SoA.<br>
+                <strong>• Vendor PO Hold:</strong> Requires Vendor DD &amp; 8 mandatory AI contract clauses (version pinning).
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="ai-phase-card">
+              <span class="phase-num">PHASE 04</span>
+              <span class="phase-name">Policy, Risk &amp; Controls</span>
+              <span class="phase-desc">Policy, Register &amp; SoA</span>
+            </div>
+          </td>
+          <td>
+            <div class="aimo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title aimo-hdr">L3 Risk &amp; Compliance</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-aimo">▪ </span>Enterprise AI Policy, Risk Appetite &amp; SoA (42 Ctls)</td>
+                  <td><span class="b-aimo">▪ </span>Multi-Jurisdiction Regulatory Mapping (MAS/EU/APAC)</td>
+                </tr>
+                <tr>
+                  <td><span class="b-aimo">▪ </span>6-Step Technical Risk &amp; Liability Register</td>
+                  <td><span class="b-aimo">▪ </span>Combined AIA/FRIA/DPIA/FEAT &amp; Remediation Plan</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td>
+            <div class="outcome-card">
+              <div class="out-hdr">Regulatory Readiness</div>
+              <div class="out-body">• Implement Once, Demonstrate to Many (42 Controls)<br>• Non-delegable vendor duties locked</div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- ROW 5: PMO DELIVER | AI GOV PHASE 05 -->
+        <tr>
+          <td>
+            <div class="pmo-phase-card">
+              <span class="phase-num">PMO PHASE 03</span>
+              <span class="phase-name">DELIVER</span>
+              <span class="phase-desc">Build, Test &amp; Enable</span>
+            </div>
+          </td>
+          <td>
+            <div class="pmo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title pmo-hdr">PMO: Engagement Health</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-pmo">▪ </span>In-Flight Engagement Health Check (DAF)</td>
+                  <td><span class="b-pmo">▪ </span>Scrum of Scrums, Stand-ups &amp; Sprint Backlog</td>
+                </tr>
+                <tr>
+                  <td><span class="b-pmo">▪ </span>Manage Defects &amp; Technical Debt</td>
+                  <td><span class="b-pmo">▪ </span>Scope, Schedule, Costs, UAT &amp; Earned Value</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td>
+            <div class="gate-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="gate-hdr">GATE 3: Go-Live &amp; Scale Release</td>
+                <td style="text-align:right;"><span class="tag-mini tm-gate">GO / PAUSE</span></td>
+              </tr></table>
+              <div class="gate-body">
+                <strong>• Release Co-Sign:</strong> Complete Technical File, group fairness pass, oversight &amp; active Function Playbooks.<br>
+                <strong>• Agentic Gate:</strong> Hard caps outside LLM + timed stop drill; failed gate = <strong>PMO RAID Pause</strong>.
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="ai-phase-card">
+              <span class="phase-num">PHASE 05</span>
+              <span class="phase-name">Embed Across Disciplines</span>
+              <span class="phase-desc">Playbooks &amp; Controls Live</span>
+            </div>
+          </td>
+          <td>
+            <div class="aimo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title aimo-hdr">L4 Data &amp; Model Controls</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-aimo">▪ </span>Create &amp; embed discipline playbooks (Underwriting, Claims, Eng, HR, Procurement, Crisis)</td>
+                  <td><span class="b-aimo">▪ </span>6-Dim Data Quality, Privacy, Lineage &amp; Registry</td>
+                </tr>
+                <tr>
+                  <td><span class="b-aimo">▪ </span>Model Validation, Fairness/Proxy &amp; Red-Teaming</td>
+                  <td><span class="b-aimo">▪ </span>GenAI/RAG Standard, Agent Hard Caps &amp; Stop Drills</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td>
+            <div class="outcome-card">
+              <div class="out-hdr">Fair &amp; Safe AI Systems</div>
+              <div class="out-body">• Playbooks run unprompted (2 cycles)<br>• Proxy bias removed pre-launch<br>• 5-Min Audit Test ready</div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- ROW 6: PMO DEPLOY (spans 2) | AI GOV PHASE 06 -->
+        <tr>
+          <td rowspan="2">
+            <div class="pmo-phase-card">
+              <span class="phase-num">PMO PHASE 04</span>
+              <span class="phase-name">DEPLOY</span>
+              <span class="phase-desc">Go-Live, Support, Benefits &amp; Closure</span>
+            </div>
+          </td>
+          <td rowspan="2">
+            <div class="pmo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title pmo-hdr">PMO: Delivery Compliance &amp; Value</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-pmo">▪ </span>Evaluate Go-Live &amp; Execute Deployment Runbook</td>
+                  <td><span class="b-pmo">▪ </span>Transition Operating Model &amp; Post-Go-Live Support</td>
+                </tr>
+                <tr>
+                  <td><span class="b-pmo">▪ </span>Track Alignment to Desired Benefits &amp; Feedback</td>
+                  <td><span class="b-pmo">▪ </span>Maintain Performance Baselines &amp; Adoption</td>
+                </tr>
+                <tr>
+                  <td><span class="b-pmo">▪ </span>Conduct Root Cause Analysis &amp; Lessons Learned</td>
+                  <td><span class="b-pmo">▪ </span>Engagement Pauses &amp; Formal Project Closure</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td>
+            <div class="gate-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="gate-hdr">GATE 4: Assurance &amp; Cert Readiness</td>
+                <td style="text-align:right;"><span class="tag-mini tm-gate">ASSURE / HOLD</span></td>
+              </tr></table>
+              <div class="gate-body">
+                <strong>• Audit Hold:</strong> Programs with findings open &gt;1 cycle paused from scaling or next funding tranche.<br>
+                <strong>• Cert Gate:</strong> Verify playbook adoption &amp; closed audit cycle before external ISO/IEC 42001 audit.
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="ai-phase-card">
+              <span class="phase-num">PHASE 06</span>
+              <span class="phase-name">Assure &amp; Certify</span>
+              <span class="phase-desc">Audit, Review &amp; Certify</span>
+            </div>
+          </td>
+          <td>
+            <div class="aimo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title aimo-hdr">L5 Operational Oversight + L6 Audit</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-aimo">▪ </span>Audit playbook adoption &amp; control effectiveness (2 cycles)</td>
+                  <td><span class="b-aimo">▪ </span><strong>L5:</strong> Human Oversight Audits &amp; 4-Stream Crisis Tabletops</td>
+                </tr>
+                <tr>
+                  <td><span class="b-aimo">▪ </span><strong>L6:</strong> Management Review, CAPA &amp; Board 8-Measure Pack</td>
+                  <td><span class="b-aimo">▪ </span><strong>L6:</strong> ISO/IEC 42001 External Certification Audit</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td>
+            <div class="outcome-card">
+              <div class="out-hdr">3rd-Line Audit &amp; Cert</div>
+              <div class="out-body">• Tests control <strong>effectiveness</strong> (not existence)<br>• Audits both PMO &amp; AI Governance<br>• ISO/IEC 42001 Certified</div>
+            </div>
+          </td>
+        </tr>
+
+        <!-- ROW 7: AI GOV PHASE 07 -->
+        <tr>
+          <td>
+            <div class="gate-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="gate-hdr">GATE 5: Live Stop, Value &amp; Retire</td>
+                <td style="text-align:right;"><span class="tag-mini tm-gate">&lt;1HR STOP</span></td>
+              </tr></table>
+              <div class="gate-body">
+                <strong>• Unilateral Stop Power:</strong> CAIO / Head of AI Governance halts live AI/agents &lt;1hr on Sev 1/Red Line.<br>
+                <strong>• Value &amp; Retire:</strong> Joint ROI + fair-outcome review; M&amp;A routed to Phase 03; Records Retained at retirement.
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="ai-phase-card">
+              <span class="phase-num">PHASE 07</span>
+              <span class="phase-name">Adapt &amp; Extend</span>
+              <span class="phase-desc">Continuous &amp; Horizon Scan</span>
+            </div>
+          </td>
+          <td>
+            <div class="aimo-card">
+              <table class="cell-hdr-tbl"><tr>
+                <td class="cell-hdr-title aimo-hdr">L5 &amp; L6 Continuous Assurance &amp; Horizon</td>
+              </tr></table>
+              <table class="act-tbl">
+                <tr>
+                  <td><span class="b-aimo">▪ </span>Maintain &amp; update playbooks via Champion Forum, Incidents &amp; CAPA</td>
+                  <td><span class="b-aimo">▪ </span>Policy-as-Code &amp; Continuous Drift Monitoring</td>
+                </tr>
+                <tr>
+                  <td><span class="b-aimo">▪ </span>Regulatory Horizon Scanning &amp; M&amp;A Onboarding</td>
+                  <td><span class="b-aimo">▪ </span>Multi-Agent Pipeline Governance &amp; Annual Re-Baseline</td>
+                </tr>
+              </table>
+            </div>
+          </td>
+          <td>
+            <div class="outcome-card">
+              <div class="out-hdr">Sustained Resilience</div>
+              <div class="out-body">• Permanent resourcing line<br>• Non-averaged Maturity Level 4–5<br>• Proactive regulatory &amp; agentic readiness</div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- FOOTER -->
+    <table class="footer-tbl">
+      <tr>
+        <td>INSURANCE AI GOVERNANCE FRAMEWORK &nbsp;|&nbsp; SINGLE-PAGE EXECUTIVE BOARD BLUEPRINT</td>
+        <td style="text-align:right;">KEY PRINCIPLE: 4-PHASE PMO &amp; 7-PHASE AI GOVERNANCE RUN IN PARALLEL (ZERO INTERSECTION) AND CONVERGE STRICTLY AT JOINT CONTROL GATES 1–5</td>
+      </tr>
+    </table>
+
+  </div>
+</div>
+
+<script>
+function toggleFullScreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen();
+  } else if (document.exitFullscreen) {
+    document.exitFullscreen();
+  }
+}
+</script>
+</body>
+</html>
